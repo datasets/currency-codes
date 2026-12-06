@@ -54,7 +54,7 @@ cd scripts/
 
 The script downloads the XML files into a temporary `scripts/cache/` folder and deletes it when it is done.
 
-A GitHub workflow runs the script on the 1st of every month and commits `data/codes-all.csv` if it changed. The source changes only when ISO 4217 is amended (a few times a year at most), so the data is updated annually at most; it matched the SIX lists published on 2026-09-17 when checked on 2026-12-06.
+A GitHub workflow runs the script on the 1st of every month and commits `data/codes-all.csv` if it changed. The source changes only when ISO 4217 is amended (a few times a year at most), so the job checks monthly and the data changes only when the SIX lists do (the declared cadence is annual); it matched the SIX lists published on 2026-09-17 when checked on 2026-12-06.
 
 The two XML files in `archive/` are old copies of the source lists kept for reference. The script does not update them. `archive/table_a1.xml` is Table A.1 (published 2024-06-25); `archive/table_a2.xml` is Table A.3, not a second copy of A.1 (published 2024-09-01).
 
