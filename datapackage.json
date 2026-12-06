@@ -91,5 +91,11 @@
   "collection": "reference-data",
   "has_solutions": [
     "global-country-region-reference-data"
-  ]
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/actions.yml"
+  },
+  "status": "monitored"
 }
