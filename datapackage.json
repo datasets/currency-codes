@@ -1,7 +1,7 @@
 {
   "name": "currency-codes",
   "title": "ISO 4217 Currency Codes",
-  "description": "ISO 4217 currency codes: current currencies (Table A.1) and historic denominations (Table A.3), published by SIX Group, the ISO 4217 maintenance agency.",
+  "description": "The euro is the currency of 36 countries and territories, almost twice as many as the US dollar. The ISO 4217 three-letter codes (EUR, USD) for every current currency and for withdrawn ones, from the Deutsche Mark to the Bulgarian lev, as published by SIX Group, which maintains the list.",
   "licenses": [
     {
       "name": "ODC-PDDL-1.0",
@@ -97,5 +97,88 @@
     "refresh": "annual",
     "workflow": ".github/workflows/actions.yml"
   },
-  "status": "monitored"
+  "status": "monitored",
+  "views": [
+    {
+      "name": "currencies-by-places",
+      "title": "The euro is used in 36 countries and territories, almost twice as many as the dollar",
+      "description": "Countries and territories using each current currency, top six. Excludes funds, precious metals and international bodies such as the EU.",
+      "resources": [
+        "codes-all"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 260,
+        "transform": [
+          {
+            "filter": "!datum.WithdrawalDate && datum.AlphabeticCode && indexof(datum.Entity,'ZZ') != 0 && datum.Entity != 'EUROPEAN UNION' && indexof(datum.Entity,'INTERNATIONAL MONETARY') != 0 && indexof(datum.Entity,'MEMBER COUNTRIES') != 0"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "count",
+                "as": "places"
+              }
+            ],
+            "groupby": [
+              "Currency"
+            ]
+          },
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "rank"
+              }
+            ],
+            "sort": [
+              {
+                "field": "places",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rank <= 6"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "y": {
+            "field": "Currency",
+            "type": "nominal",
+            "sort": "-x",
+            "axis": {
+              "title": null,
+              "labelLimit": 220
+            }
+          },
+          "x": {
+            "field": "places",
+            "type": "quantitative",
+            "axis": {
+              "title": "Countries and territories using it",
+              "tickMinStep": 1
+            }
+          },
+          "tooltip": [
+            {
+              "field": "Currency",
+              "type": "nominal",
+              "title": "Currency"
+            },
+            {
+              "field": "places",
+              "type": "quantitative",
+              "title": "Countries and territories"
+            }
+          ]
+        }
+      }
+    }
+  ]
 }
