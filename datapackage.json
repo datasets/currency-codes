@@ -83,6 +83,15 @@
             "title": "Withdrawal Date",
             "type": "string",
             "description": "Date the currency was withdrawn: YYYY-MM or a range (e.g. '1990-07 to 1990-09'); empty for current currencies"
+          },
+          {
+            "name": "ISO3166Alpha2",
+            "title": "ISO 3166 alpha-2 code",
+            "type": "string",
+            "description": "Two-letter ISO 3166-1 code of the entity, to join to core/country-codes (ISO3166-1-Alpha-2). Blank for funds, metals, international bodies and former states with no current code (for example the USSR and Yugoslavia).",
+            "constraints": {
+              "pattern": "^[A-Z]{2}$"
+            }
           }
         ]
       }

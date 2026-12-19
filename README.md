@@ -18,18 +18,20 @@ Column definitions and types are in `datapackage.json`.
 | `NumericCode` | 3-digit code with leading zeros, for example `008` |
 | `MinorUnit` | Number of decimal digits. `-` where the source says "N.A." (for example `XAU`, `XDR`). Empty for withdrawn currencies (Table A.3 has no minor unit) and for entities with no currency |
 | `WithdrawalDate` | Empty for current currencies. Otherwise `YYYY-MM`, or a range such as `1990-07 to 1990-09` |
+| `ISO3166Alpha2` | Two-letter ISO 3166-1 code of the entity, for example `US`, to join to [core/country-codes](https://datahub.io/core/country-codes). Blank for funds, metals, international bodies and former states (for example the USSR, Yugoslavia) |
 
 ### Known limitations
 
 * Neither `AlphabeticCode` nor (`Entity`, `AlphabeticCode`) is a unique key. A code is shared by many entities (for example `EUR`), and some pairs appear twice because the currency was renamed (for example Malawi `MWK`, Peru `PEN`).
 * Some entities have no codes at all, because the source says "No universal currency" (for example Antarctica). Some withdrawn funds codes (for example `XFO`) have an alphabetic code but no numeric code.
+* `ISO3166Alpha2` comes from a lookup in `scripts/entity-iso3166-alpha2.csv`, built from core/country-codes plus older names of places that still have a code (for example `BURMA` is `MM`, `SWAZILAND` is `SZ`, `ZAIRE` is `CD`); states that were dissolved, split or merged (USSR, Yugoslavia, Czechoslovakia, Netherlands Antilles) are blank. Withdrawn currencies of a place that still exists get its current code (for example the Deutsche Mark gets `DE`). If ISO adds an entity not in the lookup, its code is blank until the lookup is updated.
 * Read `NumericCode` as text. Read as a number, `008` becomes `8`. With pandas: `pd.read_csv("data/codes-all.csv", dtype=str, keep_default_na=False)`, or use the types in `datapackage.json`.
 
 ## Data sources
 
 * ISO 4217 code lists, published free of charge by [SIX Group][six], the ISO 4217 maintenance agency: [List One, current currencies][a1] and [List Three, historic denominations][a3]. Licence: unclear (see [License](#license)).
 
-Changes made to the source data: the two XML lists are combined into one CSV file. For each entry the entity, currency name, alphabetic code, numeric code, minor unit and withdrawal date are kept. "N.A." in the minor unit is written as `-`. Current and withdrawn entries are told apart by `WithdrawalDate`.
+Changes made to the source data: the two XML lists are combined into one CSV file. For each entry the entity, currency name, alphabetic code, numeric code, minor unit and withdrawal date are kept. "N.A." in the minor unit is written as `-`. Current and withdrawn entries are told apart by `WithdrawalDate`. The `ISO3166Alpha2` column is added from a lookup (see Known limitations).
 
 Not endorsed by, or affiliated with, SIX Group or ISO.
 

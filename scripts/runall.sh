@@ -103,6 +103,9 @@ do
   echo " "
 done
 
+# add the ISO 3166 alpha-2 code of each entity
+python3 add_iso3166.py
+
 # clean up
 rm -r cache/
 echo complete
